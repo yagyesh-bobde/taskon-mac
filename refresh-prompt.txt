@@ -14,7 +14,7 @@ Follow these steps exactly:
 
 6. EXTRACT WEEKLY TASKS: From #tech, find the latest message that starts with "Week of..." posted by "Kunal Joshi". In that message, find the section for "@Yagyesh bobde" or "@Yagyesh Bobde" and extract all tasks listed under that person. These go into the "weekly" category.
 
-7. EXTRACT OTHER TASKS: Any tasks from #personal-todos that are NOT from today go into the "others" category.
+7. EXTRACT OTHER TASKS: Any tasks from #personal-todos that are NOT from today go into the "others" category. IMPORTANT: Deduplicate — if a task already appears in "today" or "weekly" (by same or very similar title), do NOT include it in "others". Each task should appear in exactly one category.
 
 8. GENERATE SHORT TITLES: For each task, generate a 2-word "short" title suitable for menu bar display (e.g., "Fix Auth", "Write Tests", "Update Docs").
 
