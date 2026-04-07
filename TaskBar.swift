@@ -1,4 +1,5 @@
 import Cocoa
+import Carbon.HIToolbox
 
 // MARK: - Data Model
 
@@ -37,6 +38,30 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         refreshTimer = Timer.scheduledTimer(timeInterval: 30.0, target: self,
                                             selector: #selector(timerFired), userInfo: nil, repeats: true)
+
+        registerHotkey()
+    }
+
+    // MARK: - Global Hotkey (Cmd+Shift+T)
+
+    func registerHotkey() {
+        var hotKeyRef: EventHotKeyRef?
+        let hotKeyID = EventHotKeyID(signature: OSType(0x5442), id: 1) // "TB"
+        let modifiers: UInt32 = UInt32(cmdKey | shiftKey)
+        let keyCode: UInt32 = 17 // 'T' key
+
+        var eventType = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+
+        let handler: EventHandlerUPP = { _, event, _ -> OSStatus in
+            guard let item = (NSApplication.shared.delegate as? AppDelegate)?.statusItem else {
+                return noErr
+            }
+            item.button?.performClick(nil)
+            return noErr
+        }
+
+        InstallEventHandler(GetApplicationEventTarget(), handler, 1, &eventType, nil, nil)
+        RegisterEventHotKey(keyCode, modifiers, hotKeyID, GetApplicationEventTarget(), 0, &hotKeyRef)
     }
 
     @objc func timerFired() {
