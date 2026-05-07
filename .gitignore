@@ -1,3 +1,5 @@
 TaskBar
 *.o
 .DS_Store
+firebase-debug.log
+.claude/
